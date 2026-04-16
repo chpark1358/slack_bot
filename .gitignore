@@ -1,9 +1,23 @@
-node_modules/
-.next/
-out/
-next-env.d.ts
-tsconfig.tsbuildinfo
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
 
-# phase execution outputs
-phases/**/phase*-output.json
+# Environment
+.env
+
+# Project data
+chroma_db/
+images/*.png
+images/*.jpg
+images/*.jpeg
+bm25_index.pkl
+
+# Phase execution outputs
 phases/**/step*-output.json

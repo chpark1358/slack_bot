@@ -1,21 +1,28 @@
-# 프로젝트: {프로젝트명}
+# 프로젝트: doc-rag
 
 ## 기술 스택
-- {프레임워크 (예: Next.js 15)}
-- {언어 (예: TypeScript strict mode)}
-- {스타일링 (예: Tailwind CSS)}
+- Python 3.11+
+- PyMuPDF(fitz) — PDF 텍스트/이미지/테이블 추출
+- LibreOffice headless — Word/PPT → PDF 변환
+- OpenAI API — text-embedding-3-small(임베딩), gpt-4o(답변), gpt-4o vision(이미지 설명+OCR)
+- ChromaDB — 벡터 저장소
+- rank-bm25 — 키워드 검색 (하이브리드 검색용)
+- slack_bolt — Slack 봇
+- tiktoken — 토큰 카운팅
 
 ## 아키텍처 규칙
-- CRITICAL: {절대 지켜야 할 규칙 1 (예: 모든 API 로직은 app/api/ 라우트 핸들러에서만 처리)}
-- CRITICAL: {절대 지켜야 할 규칙 2 (예: 클라이언트 컴포넌트에서 직접 외부 API를 호출하지 말 것)}
-- {일반 규칙 (예: 컴포넌트는 components/ 폴더에, 타입은 types/ 폴더에 분리)}
+- CRITICAL: 외부 API 호출(OpenAI, Slack)은 src/ 내 전용 모듈에서만 수행. 테스트/스크립트에서 직접 호출 금지.
+- CRITICAL: API 키/토큰은 .env에만 저장. 코드에 하드코딩 금지.
+- CRITICAL: ChromaDB는 store/chroma.py를 통해서만 접근. 다른 모듈에서 chromadb 직접 import 금지.
+- CRITICAL: 환경변수는 config.py를 통해서만 접근. os.environ 직접 사용 금지.
+- CRITICAL: 추출 이미지는 images/ 디렉토리에 저장하고 메타데이터로 청크와 연결.
+- 컬렉션은 "doc_rag" 하나만 사용. 여러 컬렉션 생성 금지.
 
 ## 개발 프로세스
-- CRITICAL: 새 기능 구현 시 반드시 테스트를 먼저 작성하고, 테스트가 통과하는 구현을 작성할 것 (TDD)
-- 커밋 메시지는 conventional commits 형식을 따를 것 (feat:, fix:, docs:, refactor:)
+- CRITICAL: TDD — 테스트 먼저 작성 후 구현
+- conventional commits (feat:, fix:, docs:, refactor:)
 
 ## 명령어
-npm run dev      # 개발 서버
-npm run build    # 프로덕션 빌드
-npm run lint     # ESLint
-npm run test     # 테스트
+python -m pytest tests/ -v   # 테스트
+python main.py ingest <path>  # 문서 투입
+python main.py serve          # Slack 봇 실행

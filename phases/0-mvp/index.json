@@ -1,0 +1,12 @@
+{
+  "project": "doc-rag",
+  "phase": "0-mvp",
+  "steps": [
+    { "step": 0, "name": "project-setup", "status": "pending" },
+    { "step": 1, "name": "doc-extractor", "status": "pending" },
+    { "step": 2, "name": "chunk-embed-store", "status": "pending" },
+    { "step": 3, "name": "rag-engine", "status": "pending" },
+    { "step": 4, "name": "slack-bot", "status": "pending" },
+    { "step": 5, "name": "cli-integration", "status": "pending" }
+  ]
+}
