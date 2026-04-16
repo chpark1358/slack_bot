@@ -7,6 +7,6 @@
     { "step": 2, "name": "chunk-embed-store", "status": "completed", "summary": "구조적 청킹(chunker.py), ChromaDB 래퍼(chroma.py), OpenAI 임베딩(embedder.py), BM25 인덱스(hybrid.py) — 71 tests 통과" },
     { "step": 3, "name": "rag-engine", "status": "completed", "summary": "하이브리드 검색(RRF 결합) hybrid_search() + RAGEngine(answer, _build_context, _collect_images) — src/search/hybrid.py, src/query/rag.py, 87 tests 통과" },
     { "step": 4, "name": "slack-bot", "status": "completed", "summary": "SlackBot(Socket Mode, 앱멘션+DM), format_response, 이미지 업로드(files_upload_v2) — src/bot/slack_handler.py, 98 tests 통과" },
-    { "step": 5, "name": "cli-integration", "status": "pending" }
+    { "step": 5, "name": "cli-integration", "status": "completed", "summary": "main.py CLI (ingest/serve), BM25 자동복구, --reset, 진행상황 출력 — 105 tests 전체 통과" }
   ]
 }
