@@ -5,7 +5,7 @@
     { "step": 0, "name": "project-setup", "status": "completed", "summary": "Config 클래스(환경변수 로드), check_system_deps(), 로깅 설정 — src/config.py, tests/test_config.py" },
     { "step": 1, "name": "doc-extractor", "status": "completed", "summary": "PDF/TXT/Word 추출(extractor.py), LibreOffice 변환(converter.py), GPT-4o Vision 이미지 설명(vision.py) — tests 포함" },
     { "step": 2, "name": "chunk-embed-store", "status": "completed", "summary": "구조적 청킹(chunker.py), ChromaDB 래퍼(chroma.py), OpenAI 임베딩(embedder.py), BM25 인덱스(hybrid.py) — 71 tests 통과" },
-    { "step": 3, "name": "rag-engine", "status": "pending" },
+    { "step": 3, "name": "rag-engine", "status": "completed", "summary": "하이브리드 검색(RRF 결합) hybrid_search() + RAGEngine(answer, _build_context, _collect_images) — src/search/hybrid.py, src/query/rag.py, 87 tests 통과" },
     { "step": 4, "name": "slack-bot", "status": "pending" },
     { "step": 5, "name": "cli-integration", "status": "pending" }
   ]
